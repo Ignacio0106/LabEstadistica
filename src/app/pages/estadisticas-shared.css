@@ -1,0 +1,152 @@
+/* ---- Encabezado de pagina ---- */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.header-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0f6e56 0%, #1a9e78 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(15, 110, 86, 0.3);
+}
+
+.header-icon mat-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.header-icon-alert {
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.3);
+}
+
+.header-icon-purple {
+  background: linear-gradient(135deg, #7b1fa2 0%, #9c27b0 100%);
+  box-shadow: 0 4px 12px rgba(123, 31, 162, 0.3);
+}
+
+.header-icon-orange {
+  background: linear-gradient(135deg, #d35400 0%, #e67e22 100%);
+  box-shadow: 0 4px 12px rgba(211, 84, 0, 0.3);
+}
+
+.header-icon-teal {
+  background: linear-gradient(135deg, #00695c 0%, #009688 100%);
+  box-shadow: 0 4px 12px rgba(0, 105, 92, 0.3);
+}
+
+.header-icon-indigo {
+  background: linear-gradient(135deg, #283593 0%, #3f51b5 100%);
+  box-shadow: 0 4px 12px rgba(40, 53, 147, 0.3);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  color: #222;
+}
+
+.page-header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* ---- Centrado / Loading ---- */
+.centrado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  gap: 12px;
+}
+
+.error-box {
+  background: #fdeaea;
+  border-radius: 10px;
+  color: #a32d2d;
+}
+
+.error-box mat-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+}
+
+/* ---- Stats pills (barra resumen) ---- */
+.stats-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.stat-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 20px;
+  background: #fff;
+  border-radius: 10px;
+  border: 1px solid #e8e8e8;
+  min-width: 100px;
+}
+
+.stat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: #333;
+}
+
+.stat-value.masculino { color: #378ADD; }
+.stat-value.femenino { color: #D4537E; }
+
+/* ---- Main card ---- */
+.main-card {
+  margin-bottom: 16px;
+}
+
+/* ---- Info box ---- */
+.info-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: #f4f6f9;
+  padding: 14px 18px;
+  border-radius: 10px;
+  border: 1px solid #e4e8ec;
+  margin-top: 8px;
+}
+
+.info-box mat-icon {
+  color: #90a4ae;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.info-box p {
+  margin: 0;
+  font-size: 13px;
+  color: #555;
+  line-height: 1.5;
+}

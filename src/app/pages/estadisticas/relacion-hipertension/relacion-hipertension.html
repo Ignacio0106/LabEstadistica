@@ -1,0 +1,76 @@
+<div class="page-header">
+  <div class="header-icon header-icon-purple"><mat-icon>balance</mat-icon></div>
+  <div>
+    <h1>Relacion Hipertension - Peso</h1>
+    <p>Analisis de la relacion entre la hipertension arterial y el peso corporal.</p>
+  </div>
+</div>
+
+<div *ngIf="cargando()" class="centrado"><mat-spinner diameter="40"></mat-spinner></div>
+<div *ngIf="error()" class="centrado error-box"><mat-icon>error_outline</mat-icon><p>{{ error() }}</p></div>
+
+<ng-container *ngIf="resumen() as r">
+  <div class="dos-columnas">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-card-icon" style="background: #e74c3c;">
+          <mat-icon>warning</mat-icon>
+        </div>
+        <span class="stat-card-label">Con hipertension</span>
+        <span class="stat-card-number">{{ r.relacionHipertensionPeso.pesoPromedioHipertensos | number: '1.1-1' }} kg</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-card-icon" style="background: #27ae60;">
+          <mat-icon>check_circle</mat-icon>
+        </div>
+        <span class="stat-card-label">Sin hipertension</span>
+        <span class="stat-card-number">{{ r.relacionHipertensionPeso.pesoPromedioNoHipertensos | number: '1.1-1' }} kg</span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="main-card">
+    <mat-card-header>
+      <mat-card-title>Correlacion de Pearson</mat-card-title>
+      <mat-card-subtitle>Relacion lineal entre peso y presion systolica</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="correlacion-display">
+        <div class="correlacion-valor"
+          [ngClass]="{
+            'corr-fuerte': fuerzaRelacion(r.relacionHipertensionPeso.correlacionPesoSistolica) === 'fuerte',
+            'corr-moderada': fuerzaRelacion(r.relacionHipertensionPeso.correlacionPesoSistolica) === 'moderada',
+            'corr-debil': fuerzaRelacion(r.relacionHipertensionPeso.correlacionPesoSistolica) === 'debil'
+          }">
+          r = {{ r.relacionHipertensionPeso.correlacionPesoSistolica | number: '1.3-3' }}
+        </div>
+        <div class="correlacion-badge"
+          [ngClass]="{
+            'badge-fuerte': fuerzaRelacion(r.relacionHipertensionPeso.correlacionPesoSistolica) === 'fuerte',
+            'badge-moderada': fuerzaRelacion(r.relacionHipertensionPeso.correlacionPesoSistolica) === 'moderada',
+            'badge-debil': fuerzaRelacion(r.relacionHipertensionPeso.correlacionPesoSistolica) === 'debil'
+          }">
+          Relacion {{ fuerzaRelacion(r.relacionHipertensionPeso.correlacionPesoSistolica) }}
+        </div>
+      </div>
+
+      <div class="escala-correlacion">
+        <div class="escala-barra">
+          <div class="escala-seccion debil" style="flex:1;"><span>-1.0 a -0.3</span>Debil</div>
+          <div class="escala-seccion moderada" style="flex:1;"><span>-0.3 a 0.6</span>Moderada</div>
+          <div class="escala-seccion fuerte" style="flex:1;"><span>0.6 a 1.0</span>Fuerte</div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="info-box">
+    <mat-icon>info</mat-icon>
+    <p>
+      La correlacion de Pearson mide la fuerza y direccion de la relacion lineal entre dos variables.
+      Un valor cercano a 1 o -1 indica una relacion fuerte; cercano a 0 indica una relacion debil.
+    </p>
+  </div>
+</ng-container>

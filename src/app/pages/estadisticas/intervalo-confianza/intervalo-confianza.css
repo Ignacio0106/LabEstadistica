@@ -1,0 +1,152 @@
+@import '../../estadisticas-shared.css';
+
+.control-card {
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+}
+
+.slider-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.slider-control label {
+  font-size: 15px;
+  color: #333;
+}
+
+.full-width { width: 100%; }
+
+.niveles-rapidos {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.niveles-rapidos button {
+  min-width: 72px;
+  font-size: 13px;
+}
+
+.niveles-rapidos .active {
+  background: #0f6e56;
+  color: #fff;
+  border-color: #0f6e56;
+}
+
+.dos-columnas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stat-card mat-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  padding: 20px 16px !important;
+}
+
+.stat-card-label { font-size: 13px; color: #666; }
+.stat-card-number { font-size: 26px; font-weight: 700; color: #222; }
+
+.result-card {
+  background: linear-gradient(135deg, #e7f4ee 0%, #d5f0e3 100%);
+  border-left: 4px solid #0f6e56;
+  margin-bottom: 16px;
+}
+
+.ic-formula {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ic-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #555;
+}
+
+.ic-igual {
+  font-size: 20px;
+  color: #888;
+}
+
+.ic-resultado {
+  font-size: 28px;
+  font-weight: 700;
+  color: #0f6e56;
+}
+
+.ic-unidad {
+  font-size: 16px;
+  color: #666;
+  margin-left: 4px;
+}
+
+.ic-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.ic-detail-item {
+  background: rgba(255,255,255,0.6);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.ic-detail-label {
+  display: block;
+  font-size: 11px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ic-detail-value {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin-top: 2px;
+}
+
+.formula-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #f4f5f7;
+  padding: 16px 20px;
+  border-radius: 10px;
+  border: 1px solid #e0e0e0;
+}
+
+.formula-box mat-icon {
+  color: #888;
+  margin-top: 2px;
+}
+
+.formula-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  margin: 0 0 4px;
+}
+
+.formula-text {
+  font-size: 14px;
+  color: #333;
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .dos-columnas { grid-template-columns: 1fr; }
+}

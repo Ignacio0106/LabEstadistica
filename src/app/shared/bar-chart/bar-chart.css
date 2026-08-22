@@ -1,0 +1,36 @@
+.bar-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 130px 1fr 70px;
+  align-items: center;
+  gap: 10px;
+}
+
+.etiqueta {
+  font-size: 13px;
+  color: #444;
+}
+
+.pista {
+  background: #e6e5df;
+  border-radius: 6px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.barra {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+.valor {
+  font-size: 13px;
+  font-weight: 500;
+  text-align: right;
+}

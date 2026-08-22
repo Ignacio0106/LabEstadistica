@@ -1,0 +1,238 @@
+<div *ngIf="cargando()" class="centrado">
+  <mat-spinner diameter="40"></mat-spinner>
+</div>
+
+<div *ngIf="error()" class="centrado error">
+  <mat-icon>error_outline</mat-icon>
+  <p>{{ error() }}</p>
+</div>
+
+<ng-container *ngIf="resumen() as r">
+  <p class="subtitulo">
+    Cálculos realizados sobre {{ r.totalPacientes }} personas registradas en la base de
+    datos ({{ r.totalHombres }} hombres, {{ r.totalMujeres }} mujeres). Los resultados se
+    recalculan automáticamente cada vez que se agrega, edita o elimina un paciente.
+  </p>
+
+  <div class="grid-2">
+    <!-- 1. Promedio de estatura -->
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Promedio de estatura</mat-card-title>
+        <mat-card-subtitle>General, hombres y mujeres (m)</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <app-bar-chart [datos]="estaturaBarras()" sufijo=" m" [decimales]="2"></app-bar-chart>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- 2. Promedio de peso -->
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Promedio de peso</mat-card-title>
+        <mat-card-subtitle>General, hombres y mujeres (kg)</mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <app-bar-chart [datos]="pesoBarras()" sufijo=" kg" [decimales]="1"></app-bar-chart>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- 3. Hipertensión -->
+  <mat-card class="mt">
+    <mat-card-header>
+      <mat-card-title>Porcentaje de hipertensión</mat-card-title>
+      <mat-card-subtitle
+        >Sistólica ≥ 140 o diastólica ≥ 90 mmHg</mat-card-subtitle
+      >
+    </mat-card-header>
+    <mat-card-content>
+      <app-bar-chart [datos]="hipertensionBarras()" sufijo="%" [decimales]="1"></app-bar-chart>
+      <p class="nota">{{ comparativaHipertension() }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 4. Relación hipertensión - peso -->
+  <mat-card class="mt">
+    <mat-card-header>
+      <mat-card-title>Relación entre hipertensión y peso</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="dos-columnas">
+        <div class="dato">
+          <span class="etiqueta-dato">Peso promedio con hipertensión</span>
+          <span class="valor-dato"
+            >{{ r.relacionHipertensionPeso.pesoPromedioHipertensos | number: '1.1-1' }} kg</span
+          >
+        </div>
+        <div class="dato">
+          <span class="etiqueta-dato">Peso promedio sin hipertensión</span>
+          <span class="valor-dato"
+            >{{ r.relacionHipertensionPeso.pesoPromedioNoHipertensos | number: '1.1-1' }} kg</span
+          >
+        </div>
+      </div>
+      <p class="nota">
+        Coeficiente de correlación de Pearson entre peso y presión sistólica: r =
+        {{ r.relacionHipertensionPeso.correlacionPesoSistolica | number: '1.3-3' }}.
+        {{
+          (r.relacionHipertensionPeso.correlacionPesoSistolica < 0.3 &&
+            r.relacionHipertensionPeso.correlacionPesoSistolica > -0.3)
+            ? 'La relación lineal es débil en esta muestra.'
+            : ((r.relacionHipertensionPeso.correlacionPesoSistolica < 0.6 &&
+                r.relacionHipertensionPeso.correlacionPesoSistolica > -0.6)
+                ? 'La relación lineal es moderada.'
+                : 'La relación lineal es fuerte.')
+        }}
+      </p>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 5. Sobrepeso vs horas de trabajo y profesión -->
+  <mat-card class="mt">
+    <mat-card-header>
+      <mat-card-title>Sobrepeso, horas de trabajo y profesión</mat-card-title>
+      <mat-card-subtitle>IMC ≥ 25</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="dos-columnas">
+        <div class="dato">
+          <span class="etiqueta-dato">% con sobrepeso</span>
+          <span class="valor-dato">{{
+            r.relacionSobrepesoTrabajo.porcentajeConSobrepeso | number: '1.1-1'
+          }}%</span>
+        </div>
+        <div class="dato">
+          <span class="etiqueta-dato">Horas prom. con sobrepeso</span>
+          <span class="valor-dato">{{
+            r.relacionSobrepesoTrabajo.horasPromedioConSobrepeso | number: '1.1-1'
+          }} h</span>
+        </div>
+        <div class="dato">
+          <span class="etiqueta-dato">Horas prom. sin sobrepeso</span>
+          <span class="valor-dato">{{
+            r.relacionSobrepesoTrabajo.horasPromedioSinSobrepeso | number: '1.1-1'
+          }} h</span>
+        </div>
+      </div>
+      <h4>% de sobrepeso por profesión</h4>
+      <app-bar-chart
+        [datos]="sobrepesoProfesionBarras()"
+        sufijo="%"
+        [decimales]="0"
+      ></app-bar-chart>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 6. Intervalo de confianza -->
+  <mat-card class="mt">
+    <mat-card-header>
+      <mat-card-title>Intervalo de confianza — diferencia de estaturas (H − M)</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="control-slider">
+        <label>Nivel de confianza: <strong>{{ nivelConfianza() }}%</strong></label>
+        <mat-slider min="80" max="99.5" step="0.5" discrete>
+          <input
+            matSliderThumb
+            [value]="nivelConfianza()"
+            (valueChange)="onNivelConfianzaChange($event)"
+          />
+        </mat-slider>
+      </div>
+
+      <p *ngIf="errorIntervalo()" class="error-texto">{{ errorIntervalo() }}</p>
+
+      <ng-container *ngIf="intervalo() as ic">
+        <div class="dos-columnas">
+          <div class="dato">
+            <span class="etiqueta-dato">Diferencia de medias (H − M)</span>
+            <span class="valor-dato">{{ ic.diferencia | number: '1.3-3' }} m</span>
+          </div>
+          <div class="dato">
+            <span class="etiqueta-dato">Grados de libertad</span>
+            <span class="valor-dato">{{ ic.gradosLibertad | number: '1.1-1' }}</span>
+          </div>
+        </div>
+        <p class="resultado-ic">
+          IC {{ ic.nivelConfianza }}% = [{{ ic.limiteInferior | number: '1.3-3' }},
+          {{ ic.limiteSuperior | number: '1.3-3' }}] m
+        </p>
+        <p class="nota">
+          IC = (x̄H − x̄M) ± t · √(sH²/nH + sM²/nM) = {{ ic.diferencia | number: '1.3-3' }} ±
+          {{ ic.tCritico | number: '1.3-3' }} · error estándar
+        </p>
+      </ng-container>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- 7. Prueba de hipótesis -->
+  <mat-card class="mt">
+    <mat-card-header>
+      <mat-card-title>Prueba de hipótesis — media poblacional del IMC</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="fila-controles">
+        <mat-form-field appearance="outline">
+          <mat-label>IMC promedio poblacional (μ₀)</mat-label>
+          <input
+            matInput
+            type="number"
+            step="0.1"
+            [ngModel]="mu0()"
+            (ngModelChange)="mu0.set($event); actualizarPrueba()"
+          />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nivel de significancia (α)</mat-label>
+          <mat-select
+            [ngModel]="alpha()"
+            (ngModelChange)="alpha.set($event); actualizarPrueba()"
+          >
+            <mat-option [value]="0.1">10%</mat-option>
+            <mat-option [value]="0.05">5%</mat-option>
+            <mat-option [value]="0.01">1%</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Hipótesis alterna</mat-label>
+          <mat-select
+            [ngModel]="direccion()"
+            (ngModelChange)="direccion.set($event); actualizarPrueba()"
+          >
+            <mat-option value="lt">Media muestral &lt; μ₀ (cola izquierda)</mat-option>
+            <mat-option value="gt">Media muestral &gt; μ₀ (cola derecha)</mat-option>
+            <mat-option value="ne">Media muestral ≠ μ₀ (dos colas)</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <p *ngIf="errorPrueba()" class="error-texto">{{ errorPrueba() }}</p>
+
+      <ng-container *ngIf="prueba() as ph">
+        <p class="paso">
+          Paso 1 — Hipótesis: H₀: {{ ph.hipotesisNula }} &nbsp;&nbsp; Hₐ:
+          {{ ph.hipotesisAlterna }} &nbsp;&nbsp; (α = {{ ph.alpha * 100 }}%, n = {{ ph.n }})
+        </p>
+        <p class="paso">
+          Paso 2 — Estadístico: Z = (x̄ − μ₀) / (s/√n) = {{ ph.estadisticoZ | number: '1.3-3' }}
+        </p>
+        <p class="paso">
+          Paso 3 — Valor crítico: Z crítico = {{ ph.zCritico | number: '1.3-3' }}
+        </p>
+
+        <div
+          class="banner"
+          [ngClass]="ph.seRechazaH0 ? 'banner-rechaza' : 'banner-norechaza'"
+        >
+          <strong>Paso 4 — Conclusión:</strong>
+          {{ ph.seRechazaH0 ? 'Se rechaza H₀' : 'No se rechaza H₀' }}
+          (Z = {{ ph.estadisticoZ | number: '1.3-3' }})
+          <p>{{ ph.conclusion }}</p>
+        </div>
+      </ng-container>
+    </mat-card-content>
+  </mat-card>
+</ng-container>

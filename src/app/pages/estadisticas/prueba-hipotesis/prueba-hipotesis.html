@@ -1,0 +1,192 @@
+<div class="page-header">
+  <div class="header-icon header-icon-indigo"><mat-icon>science</mat-icon></div>
+  <div>
+    <h1>Prueba de Hipotesis</h1>
+    <p>Prueba de hipotesis para la media poblacional del IMC.</p>
+  </div>
+</div>
+
+<mat-card class="control-card">
+  <mat-card-header>
+    <mat-card-title>Parametros de la prueba</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div class="controles-grid">
+      <mat-form-field appearance="outline">
+        <mat-label>IMC promedio poblacional (mu0)</mat-label>
+        <input
+          matInput
+          type="number"
+          step="0.1"
+          [ngModel]="mu0()"
+          (ngModelChange)="onMu0Change($event)"
+        />
+        <mat-hint>Valor hipotetico de la media poblacional</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nivel de significancia (alpha)</mat-label>
+        <mat-select [ngModel]="alpha()" (ngModelChange)="onAlphaChange($event)">
+          <mat-option [value]="0.1">10% (0.10)</mat-option>
+          <mat-option [value]="0.05">5% (0.05)</mat-option>
+          <mat-option [value]="0.01">1% (0.01)</mat-option>
+        </mat-select>
+        <mat-hint>Probabilidad de rechazar H0 siendo verdadera</mat-hint>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Hipotesis alterna (Ha)</mat-label>
+        <mat-select [ngModel]="direccion()" (ngModelChange)="onDireccionChange($event)">
+          <mat-option value="lt">Media &lt; mu0 (cola izquierda)</mat-option>
+          <mat-option value="gt">Media &gt; mu0 (cola derecha)</mat-option>
+          <mat-option value="ne">Media &ne; mu0 (dos colas)</mat-option>
+        </mat-select>
+        <mat-hint>Direccion de la prueba</mat-hint>
+      </mat-form-field>
+    </div>
+  </mat-card-content>
+</mat-card>
+
+<div *ngIf="cargando()" class="centrado"><mat-spinner diameter="40"></mat-spinner></div>
+<div *ngIf="error()" class="centrado error-box"><mat-icon>error_outline</mat-icon><p>{{ error() }}</p></div>
+
+<ng-container *ngIf="prueba() as ph">
+  <!-- Datos de la muestra -->
+  <div class="tres-columnas">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <span class="stat-card-label">n (tamaño muestral)</span>
+        <span class="stat-card-number">{{ ph.n }}</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <span class="stat-card-label">Media muestral (x&#772;)</span>
+        <span class="stat-card-number">{{ ph.mediaMuestral | number: '1.3-3' }}</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <span class="stat-card-label">Desviacion (s)</span>
+        <span class="stat-card-number">{{ ph.desviacionMuestral | number: '1.3-3' }}</span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Pasos de la prueba -->
+  <mat-card class="steps-card">
+    <mat-card-header>
+      <mat-card-title>Desarrollo paso a paso</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="step">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <strong>Hipotesis</strong>
+          <div class="step-formulas">
+            <span>H<sub>0</sub>: {{ ph.hipotesisNula }}</span>
+            <span>H<sub>a</sub>: {{ ph.hipotesisAlterna }}</span>
+          </div>
+          <span class="step-note">alpha = {{ ph.alpha * 100 }}%, n = {{ ph.n }}</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <strong>Estadistico de prueba</strong>
+          <div class="step-formulas">
+            <span>Z = (x&#772; - mu<sub>0</sub>) / (s / &radic;n)</span>
+            <span class="step-result">Z = {{ ph.estadisticoZ | number: '1.3-3' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <strong>Valor critico</strong>
+          <div class="step-formulas">
+            <span>Z<sub>critico</sub> = {{ ph.zCritico | number: '1.3-3' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <strong>Decision</strong>
+          <div class="decision-banner"
+            [ngClass]="ph.seRechazaH0 ? 'banner-rechaza' : 'banner-norechaza'">
+            <div class="decision-icon">
+              <mat-icon>{{ ph.seRechazaH0 ? 'cancel' : 'check_circle' }}</mat-icon>
+            </div>
+            <div>
+              <p class="decision-title">{{ ph.seRechazaH0 ? 'Se rechaza H0' : 'No se rechaza H0' }}</p>
+              <p class="decision-text">{{ ph.conclusion }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campana de Gauss -->
+      <div class="step" *ngIf="campana() as g">
+        <div class="step-number">5</div>
+        <div class="step-content">
+          <strong>Campana de Gauss (distribucion normal estandar)</strong>
+          <svg [attr.viewBox]="'0 0 ' + g.w + ' ' + g.h" class="gauss-svg" role="img"
+            aria-label="Campana de Gauss con region de rechazo y estadistico Z">
+
+            <!-- Regiones de rechazo -->
+            <path *ngFor="let r of g.regiones" [attr.d]="r" class="gauss-region" />
+
+            <!-- Eje horizontal -->
+            <line [attr.x1]="g.ticks[0].x" [attr.y1]="g.baseY"
+                  [attr.x2]="g.ticks[g.ticks.length - 1].x" [attr.y2]="g.baseY" class="gauss-eje" />
+
+            <!-- Marcas del eje -->
+            <g *ngFor="let t of g.ticks">
+              <line [attr.x1]="t.x" [attr.y1]="g.baseY" [attr.x2]="t.x" [attr.y2]="g.baseY + 6" class="gauss-tick" />
+              <text [attr.x]="t.x" [attr.y]="g.baseY + 22" text-anchor="middle">{{ t.z }}</text>
+            </g>
+
+            <!-- Curva normal -->
+            <path [attr.d]="g.curva" class="gauss-curva" />
+
+            <!-- Lineas criticas -->
+            <g *ngFor="let c of g.criticos">
+              <line [attr.x1]="c.x" [attr.y1]="g.padT" [attr.x2]="c.x" [attr.y2]="g.baseY" class="gauss-linea-critica" />
+              <text [attr.x]="c.anclaIzq ? c.x + 8 : c.x - 8" [attr.y]="g.baseY + 42"
+                    [attr.text-anchor]="c.anclaIzq ? 'start' : 'end'" class="gauss-label-critico">{{ c.texto }}</text>
+            </g>
+
+            <!-- Estadistico Z -->
+            <g>
+              <line [attr.x1]="g.zX" [attr.y1]="g.zY + 10" [attr.x2]="g.zX" [attr.y2]="g.baseY"
+                [ngClass]="g.seRechaza ? 'gauss-linea-z gauss-linea-z-rechaza' : 'gauss-linea-z gauss-linea-z-ok'" />
+              <circle [attr.cx]="g.zX" [attr.cy]="g.zY" r="5"
+                [ngClass]="g.seRechaza ? 'gauss-punto-z-rechaza' : 'gauss-punto-z-ok'" />
+              <text [attr.x]="g.zTextoDerecha ? g.zX + 10 : g.zX - 10" [attr.y]="g.zY - 14"
+                [attr.text-anchor]="g.zTextoDerecha ? 'start' : 'end'"
+                [ngClass]="g.seRechaza ? 'gauss-label-z-rechaza' : 'gauss-label-z-ok'">{{ g.zTexto }}</text>
+            </g>
+
+            <!-- Etiqueta mu0 en el centro -->
+            <text [attr.x]="g.centroX" [attr.y]="g.padT + 14"
+              text-anchor="middle" class="gauss-label-centro">mu = {{ ph.mu0 }} (H0)</text>
+          </svg>
+
+          <div class="gauss-leyenda">
+            <span class="leyenda-item"><span class="leyenda-region"></span> Region de rechazo (alpha = {{ ph.alpha * 100 }}%)</span>
+            <span class="leyenda-item"><span class="leyenda-curva"></span> Distribucion normal</span>
+            <span class="leyenda-item">
+              <span class="leyenda-punto" [ngClass]="g.seRechaza ? 'leyenda-punto-rechaza' : 'leyenda-punto-ok'"></span>
+              {{ g.seRechaza ? 'Z cae en region de rechazo' : 'Z fuera de la region de rechazo' }}
+            </span>
+          </div>
+          <span class="step-note">La zona sombreada representa los valores de Z que llevan a rechazar H0 segun Ha.</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</ng-container>

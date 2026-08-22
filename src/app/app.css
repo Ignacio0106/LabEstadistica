@@ -1,0 +1,74 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---- Toolbar principal ---- */
+.toolbar-principal {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.logo-icon {
+  font-size: 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.titulo {
+  font-weight: 600;
+  font-size: 18px;
+  margin-left: 8px;
+  letter-spacing: 0.3px;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.nav-btn {
+  border-radius: 8px;
+}
+
+.nav-btn.activo {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.arrow-down {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  margin-left: 2px;
+  transition: transform 0.2s ease;
+}
+
+/* ---- Contenido ---- */
+.contenido {
+  flex: 1;
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+  .titulo {
+    font-size: 15px;
+  }
+
+  .contenido {
+    padding: 20px 12px 32px;
+  }
+}

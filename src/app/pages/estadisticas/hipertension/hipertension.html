@@ -1,0 +1,35 @@
+<div class="page-header">
+  <div class="header-icon header-icon-alert"><mat-icon>monitor_heart</mat-icon></div>
+  <div>
+    <h1>Porcentaje de Hipertension</h1>
+    <p>Personas con presion sistolica &ge; 140 o diastolica &ge; 90 mmHg.</p>
+  </div>
+</div>
+
+<div *ngIf="cargando()" class="centrado"><mat-spinner diameter="40"></mat-spinner></div>
+<div *ngIf="error()" class="centrado error-box"><mat-icon>error_outline</mat-icon><p>{{ error() }}</p></div>
+
+<ng-container *ngIf="resumen() as r">
+  <mat-card class="main-card">
+    <mat-card-content>
+      <app-bar-chart [datos]="barras()" sufijo="%" [decimales]="1"></app-bar-chart>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="conclusion-card">
+    <mat-card-content>
+      <div class="conclusion-icon">
+        <mat-icon>{{ r.sexoConMasHipertension === 'hombres' ? 'male' : (r.sexoConMasHipertension === 'mujeres' ? 'female' : 'equality') }}</mat-icon>
+      </div>
+      <p class="conclusion-text">{{ comparativa() }}</p>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="info-box">
+    <mat-icon>info</mat-icon>
+    <p>
+      La hipertension arterial se define como presion sistolica &ge; 140 mmHg o presion diastolica &ge; 90 mmHg,
+      segun los criterios de la OMS.
+    </p>
+  </div>
+</ng-container>

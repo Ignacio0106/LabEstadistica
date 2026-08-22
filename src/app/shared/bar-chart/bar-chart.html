@@ -1,0 +1,13 @@
+<div class="bar-chart">
+  <div class="fila" *ngFor="let d of datos">
+    <span class="etiqueta">{{ d.etiqueta }}</span>
+    <div class="pista">
+      <div
+        class="barra"
+        [style.width.%]="ancho(d.valor)"
+        [style.background]="d.color || '#0F6E56'"
+      ></div>
+    </div>
+    <span class="valor">{{ d.valor | number: '1.0-' + decimales }}{{ sufijo }}</span>
+  </div>
+</div>

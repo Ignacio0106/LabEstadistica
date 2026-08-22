@@ -1,0 +1,166 @@
+<div class="jstat-page">
+
+  <!-- ══ ENCABEZADO ══════════════════════════════════════════════════ -->
+  <div class="page-header">
+    <div class="header-icon header-icon-indigo">
+      <mat-icon>functions</mat-icon>
+    </div>
+    <div>
+      <h1>jStat — Librería Estadística</h1>
+      <p>Implementación, fórmulas y uso en EstadisticaService</p>
+    </div>
+  </div>
+
+  <!-- ══ HERO: ECUACIÓN VIVA ════════════════════════════════════════ -->
+  <div class="hero-card">
+    <div class="hero-inner">
+      <div class="hero-label">¿Qué es jStat?</div>
+      <h2 class="hero-title">
+        Estadística inferencial sin fórmulas manuales
+      </h2>
+      <p class="hero-body">
+        jStat es una librería JavaScript/TypeScript que implementa distribuciones de
+        probabilidad, estadísticas descriptivas y funciones de inferencia estadística.
+        Reemplaza cientos de líneas de código matemático por llamadas de una sola línea,
+        con mayor precisión y cobertura de casos extremos.
+      </p>
+      <div class="formula-strip">
+        <span class="formula-item"><span class="formula-fn">jStat</span>.studentt.inv(<em>p</em>, <em>df</em>)</span>
+        <span class="formula-sep">·</span>
+        <span class="formula-item"><span class="formula-fn">jStat</span>.normal.inv(<em>p</em>, 0, 1)</span>
+        <span class="formula-sep">·</span>
+        <span class="formula-item"><span class="formula-fn">jStat</span>.corrcoeff(<em>x</em>, <em>y</em>)</span>
+      </div>
+    </div>
+    <div class="hero-badge-area">
+      <div class="hero-badge">
+        <span class="badge-num">6</span>
+        <span class="badge-lbl">funciones usadas</span>
+      </div>
+      <div class="hero-badge">
+        <span class="badge-num">~90</span>
+        <span class="badge-lbl">líneas eliminadas</span>
+      </div>
+      <div class="hero-badge">
+        <span class="badge-num">10⁻¹⁰</span>
+        <span class="badge-lbl">diferencia máx.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ INSTALACIÓN ════════════════════════════════════════════════ -->
+  <div class="section-row">
+
+    <mat-card class="info-card half">
+      <mat-card-content>
+        <div class="section-eyebrow">Instalación</div>
+        <h3 class="section-title">Setup en el proyecto</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-filename">terminal</span>
+          </div>
+          <pre class="code-body"><span class="code-comment"># Instalar la librería</span>
+npm install jstat
+
+<span class="code-comment"># jStat no tiene @types oficial — se crea una
+# declaración local en:</span>
+@types/jstat/index.d.ts</pre>
+        </div>
+
+        <div class="code-block mt-12">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-filename">EstadisticaService.ts</span>
+          </div>
+          <pre class="code-body"><span class="code-kw">import</span> jStat <span class="code-kw">from</span> <span class="code-str">"jstat"</span>;
+<span class="code-comment">// ↑ default import requerido con
+//   moduleResolution: "bundler"</span></pre>
+        </div>
+
+        <div class="info-box mt-12">
+          <mat-icon>info_outline</mat-icon>
+          <p>
+            Con <code>moduleResolution: "bundler"</code> y <code>esModuleInterop: true</code>,
+            jStat se importa como <em>default</em>. Usar
+            <code>&#123; jStat &#125;</code> produce el error <strong>TS2614</strong>.
+          </p>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="info-card half">
+      <mat-card-content>
+        <div class="section-eyebrow">Tipos TypeScript</div>
+        <h3 class="section-title">Declaración local</h3>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-dot red"></span>
+            <span class="code-dot yellow"></span>
+            <span class="code-dot green"></span>
+            <span class="code-filename">@types/jstat/index.d.ts</span>
+          </div>
+          <pre class="code-body"><span class="code-kw">declare module</span> <span class="code-str">"jstat"</span> &#123;
+  <span class="code-kw">interface</span> JStatStatic &#123;
+    mean(arr: number[]): number;
+    variance(arr: number[],
+             sample?: boolean): number;
+    stdev(arr: number[],
+          sample?: boolean): number;
+    corrcoeff(x: number[],
+              y: number[]): number;
+    studentt: &#123;
+      inv(p: number,
+          dof: number): number;
+    &#125;;
+    normal: &#123;
+      inv(p: number, mean: number,
+          std: number): number;
+    &#125;;
+  &#125;
+  <span class="code-kw">const</span> jStat: JStatStatic;
+  <span class="code-kw">export default</span> jStat;
+&#125;</pre>
+        </div>
+
+        <div class="tsconfig-note mt-12">
+          <span class="tsconfig-label">tsconfig.json</span>
+          <code class="tsconfig-code">"typeRoots": ["./node_modules/@types", "./@types"]</code>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+  </div>
+
+  <!-- ══ FUNCIONES ══════════════════════════════════════════════════ -->
+  <mat-card class="info-card main-card">
+    <mat-card-content>
+      <div class="section-eyebrow">Referencia</div>
+      <h3 class="section-title">Funciones utilizadas en el servicio</h3>
+
+      <div class="funciones-grid">
+        @for (fn of funciones; track fn.nombre) {
+          <div class="fn-card">
+            <div class="fn-top">
+              <span [class]="'fn-cat ' + categoriaColor[fn.categoria]">{{ fn.categoria }}</span>
+              <code class="fn-nombre">{{ fn.nombre }}</code>
+            </div>
+            <p class="fn-desc">{{ fn.descripcion }}</p>
+            <div class="fn-formula">{{ fn.formula }}</div>
+            <div class="fn-uso-row">
+              <mat-icon class="fn-uso-icon">arrow_forward</mat-icon>
+              <span class="fn-uso">Usado en <code>{{ fn.uso }}</code></span>
+            </div>
+          </div>
+        }
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>

@@ -1,0 +1,71 @@
+<div class="home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">II Cuatrimestre - 2026</div>
+      <h1>Laboratorio de<br><span>Estadistica Inferencial</span></h1>
+      <p class="hero-sub">
+        Sistema web para el analisis estadistico de datos de salud.
+        Promedios, intervalos de confianza, pruebas de hipotesis y mas.
+      </p>
+      <div class="hero-actions">
+        <a mat-raised-button color="primary" routerLink="/estatura" class="btn-hero">
+          <mat-icon>bar_chart</mat-icon> Ver Estadisticas
+        </a>
+        <a mat-stroked-button routerLink="/pacientes" class="btn-hero-outline">
+          <mat-icon>groups</mat-icon> Gestionar Pacientes
+        </a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-icon-bg"><mat-icon>monitor_heart</mat-icon></div>
+    </div>
+  </section>
+
+  <!-- Info cards -->
+  <section class="info-grid">
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="info-icon" style="background: linear-gradient(135deg,#1a5fb4,#378ADD);">
+          <mat-icon>school</mat-icon>
+        </div>
+        <span class="info-label">Asignatura</span>
+        <span class="info-value">Estadistica Inferencial</span>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="info-icon" style="background: linear-gradient(135deg,#c0392b,#e74c3c);">
+          <mat-icon>person</mat-icon>
+        </div>
+        <span class="info-label">Profesora</span>
+        <span class="info-value">Sandra Maria Rodriguez Herrera</span>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="info-card">
+      <mat-card-content>
+        <div class="info-icon" style="background: linear-gradient(135deg,#0f6e56,#1a9e78);">
+          <mat-icon>calendar_today</mat-icon>
+        </div>
+        <span class="info-label">Periodo</span>
+        <span class="info-value">II Cuatrimestre - 2026</span>
+      </mat-card-content>
+    </mat-card>
+  </section>
+
+  <!-- Participantes -->
+  <section class="participantes-section">
+    <h2>Participantes</h2>
+    <div class="participantes-grid">
+      <div class="participante" *ngFor="let p of participantes; let i = index"
+        [style.--accent]="i === 0 ? '#378ADD' : i === 1 ? '#D4537E' : i === 2 ? '#0f6e56' : '#e67e22'">
+        <div class="avatar">{{ p.iniciales }}</div>
+        <span class="nombre">{{ p.nombre }}</span>
+      </div>
+    </div>
+  </section>
+
+</div>

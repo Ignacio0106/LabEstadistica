@@ -1,0 +1,54 @@
+<div class="page-header">
+  <div class="header-icon header-icon-orange"><mat-icon>work</mat-icon></div>
+  <div>
+    <h1>Sobrepeso, Horas de Trabajo y Profesion</h1>
+    <p>Analisis de la relacion entre el sobrepeso (IMC &ge; 25), las horas de trabajo y la profesion.</p>
+  </div>
+</div>
+
+<div *ngIf="cargando()" class="centrado"><mat-spinner diameter="40"></mat-spinner></div>
+<div *ngIf="error()" class="centrado error-box"><mat-icon>error_outline</mat-icon><p>{{ error() }}</p></div>
+
+<ng-container *ngIf="resumen() as r">
+  <div class="tres-columnas">
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-card-icon" style="background: #e67e22;"><mat-icon>person</mat-icon></div>
+        <span class="stat-card-label">Porcentaje con sobrepeso</span>
+        <span class="stat-card-number">{{ r.relacionSobrepesoTrabajo.porcentajeConSobrepeso | number: '1.1-1' }}%</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-card-icon" style="background: #e74c3c;"><mat-icon>schedule</mat-icon></div>
+        <span class="stat-card-label">Promedio de horas de trabajo con sobrepeso</span>
+        <span class="stat-card-number">{{ r.relacionSobrepesoTrabajo.horasPromedioConSobrepeso | number: '1.1-1' }} h</span>
+      </mat-card-content>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-card-content>
+        <div class="stat-card-icon" style="background: #27ae60;"><mat-icon>schedule</mat-icon></div>
+        <span class="stat-card-label">Promedio de horas de trabajo sin sobrepeso</span>
+        <span class="stat-card-number">{{ r.relacionSobrepesoTrabajo.horasPromedioSinSobrepeso | number: '1.1-1' }} h</span>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card class="main-card">
+    <mat-card-header>
+      <mat-card-title>Porcentaje de sobrepeso por profesion</mat-card-title>
+      <mat-card-subtitle>IMC &ge; 25 segun la profesion declarada</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <app-bar-chart [datos]="barrasProfesion()" sufijo="%" [decimales]="0"></app-bar-chart>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="info-box">
+    <mat-icon>info</mat-icon>
+    <p>
+      El sobrepeso se define como un Indice de Masa Corporal (IMC) &ge; 25 kg/m&sup2;.
+      Las horas de trabajo corresponden a las horas diarias declaradas por cada persona.
+    </p>
+  </div>
+</ng-container>

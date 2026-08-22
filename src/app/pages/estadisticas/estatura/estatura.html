@@ -1,0 +1,41 @@
+<div class="page-header">
+  <div class="header-icon"><mat-icon>height</mat-icon></div>
+  <div>
+    <h1>Promedio de Estatura</h1>
+    <p>Estatura promedio general, de hombres y mujeres (en metros).</p>
+  </div>
+</div>
+
+<div *ngIf="cargando()" class="centrado"><mat-spinner diameter="40"></mat-spinner></div>
+<div *ngIf="error()" class="centrado error-box"><mat-icon>error_outline</mat-icon><p>{{ error() }}</p></div>
+
+<ng-container *ngIf="resumen() as r">
+  <div class="stats-row">
+    <div class="stat-pill">
+      <span class="stat-label">Total personas</span>
+      <span class="stat-value">{{ r.totalPacientes }}</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-label">Hombres</span>
+      <span class="stat-value masculino">{{ r.totalHombres }}</span>
+    </div>
+    <div class="stat-pill">
+      <span class="stat-label">Mujeres</span>
+      <span class="stat-value femenino">{{ r.totalMujeres }}</span>
+    </div>
+  </div>
+
+  <mat-card class="main-card">
+    <mat-card-content>
+      <app-bar-chart [datos]="barras()" sufijo=" m" [decimales]="2"></app-bar-chart>
+    </mat-card-content>
+  </mat-card>
+
+  <div class="info-box">
+    <mat-icon>info</mat-icon>
+    <p>
+      Los datos se recalculan automaticamente cada vez que se agrega, edita o elimina un paciente
+      en la seccion de <strong>Pacientes</strong>.
+    </p>
+  </div>
+</ng-container>

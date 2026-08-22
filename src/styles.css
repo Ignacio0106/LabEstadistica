@@ -1,0 +1,30 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Roboto', sans-serif;
+  background: #f0f2f5;
+}
+
+* { box-sizing: border-box; }
+
+/* Global scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-thumb { background: #bbb; border-radius: 4px; }
+
+/* Global card elevation */
+.mat-mdc-card {
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 0 1px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Global form fields */
+.mat-mdc-form-field {
+  font-size: 14px;
+}
+
+/* Smooth transitions */
+a, button {
+  transition: all 0.2s ease;
+}

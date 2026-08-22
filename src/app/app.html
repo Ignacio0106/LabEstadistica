@@ -1,0 +1,38 @@
+<mat-toolbar color="primary" class="toolbar-principal">
+  <a routerLink="/home" class="logo-link">
+    <mat-icon class="logo-icon">monitor_heart</mat-icon>
+    <span class="titulo">Laboratorio de Estadistica</span>
+  </a>
+  <span class="spacer"></span>
+
+  <a mat-button routerLink="/home" routerLinkActive="activo" class="nav-btn">
+    <mat-icon>home</mat-icon> Inicio
+  </a>
+
+  <a mat-button routerLink="/Jstat" routerLinkActive="activo" class="nav-btn">
+    <mat-icon>settings</mat-icon> Jstat
+  </a>
+
+  <!-- Boton Estadisticas con dropdown -->
+  <button
+    mat-button
+    [matMenuTriggerFor]="menuEstadisticas"
+    class="nav-btn"
+  >
+    <mat-icon>bar_chart</mat-icon> Estadisticas <mat-icon class="arrow-down">expand_more</mat-icon>
+  </button>
+  <mat-menu #menuEstadisticas="matMenu" class="menu-estadisticas">
+    <a mat-menu-item *ngFor="let link of estadisticasLinks" [routerLink]="link.path">
+      <mat-icon>{{ link.icon }}</mat-icon>
+      <span>{{ link.label }}</span>
+    </a>
+  </mat-menu>
+
+  <a mat-button routerLink="/pacientes" routerLinkActive="activo" class="nav-btn">
+    <mat-icon>groups</mat-icon> Pacientes
+  </a>
+</mat-toolbar>
+
+<main class="contenido">
+  <router-outlet></router-outlet>
+</main>
